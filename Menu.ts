@@ -3,44 +3,36 @@ import {colors} from './src/util/Colors';
 import { Conta } from "./src/model/Conta";
 import { ContaCorrente } from "./src/model/ContaCorrente";
 import { ContaPoupanca } from "./src/model/ContaPoupanca";
+import { ContaController } from "./src/controller/ContaController";
 
 
 export function main() {
-  let opcao: number;
+
+  //Instância da classe ContaController
+  let contas: ContaController = new ContaController();
+
+  //Variáveis Auxiliares
+  let opcao, numero, agencia, tipo, saldo, limite, aniversario: number;
+  let titular: string;
+  const tiposContas = ['Conta Corrente', 'Conta Poupanca'];
+
+  console.log("\nCriar Contas\n");
+
+let cc1: ContaCorrente = new ContaCorrente(contas.gerarNumero(), 123, 1, "João da Silva", 1000, 100.0);
+contas.cadastrar(cc1);
+
+let cc2: ContaCorrente = new ContaCorrente(contas.gerarNumero(), 124, 1, "Maria da Silva", 2000, 100.0);
+contas.cadastrar(cc2);
+
+let cp1: ContaPoupanca = new ContaPoupanca(contas.gerarNumero(), 125, 2, "Mariana dos Santos", 4000, 12);
+contas.cadastrar(cp1);
+
+let cp2: ContaPoupanca = new ContaPoupanca(contas.gerarNumero(), 125, 2, "Juliana Ramos", 8000, 15);
+contas.cadastrar(cp2);
+
+contas.listarTodas();
+
   
-
-
-  const conta: Conta = new Conta(1, 123, 1, "Adriana", 10000);
-  conta.visualizar();
-  conta.sacar(10500);
-  conta.visualizar();
-  conta.depositar(5000);
-  conta.visualizar();
-
-  const conta2: Conta = new Conta(2, 123, 1, "Lindisnalva", 50000);
-  conta2.visualizar();
-  conta2.sacar(60000);
-  conta2.visualizar();
-  conta2.sacar(10000);
-  conta2.visualizar();
-  conta2.depositar(100);
-  conta2.visualizar();
-
-  const contacorrente: ContaCorrente = new ContaCorrente(3, 123, 1, "Mariana", 15000, 1000);
-  contacorrente.visualizar();
-  contacorrente.sacar(2000);
-  contacorrente.visualizar();
-  contacorrente.depositar(1000);
-  contacorrente.visualizar();
-
-  const contapoupanca: ContaPoupanca = new ContaPoupanca(4, 123, 2, "Victor", 1000, 10);
-  contapoupanca.visualizar();
-  contapoupanca.sacar(200);
-  contapoupanca.visualizar();
-  contapoupanca.depositar(1000);
-  contapoupanca.visualizar();
-
-
 
   while (true) {
     console.log(colors.bg.black, colors.fg.yellow,
@@ -79,12 +71,41 @@ export function main() {
       case 1:
         console.log(colors.fg.whitestrong,
                     "\n\n Criar conta \n\n", colors.reset);
+        
+        console.log("Digite o número da agência: ");
+        agencia = readlinesync.questionInt("");
+
+        console.log("Digite o nome do titular da conta: ");
+        titular = readlinesync.question("");
+
+        console.log("\nDigite o tipo da conta: ");
+        tipo = readlinesync.keyInSelect(tiposContas, "", {cancel:false}) + 1;
+
+        console.log("\nDigite o saldo da conta (R$): ");
+        saldo = readlinesync.questionFloat("");
+
+        switch(tipo) {
+          case 1:
+            console.log("Digite o limite da conta (R$): ");
+            limite = readlinesync.questionFloat("");
+            contas.cadastrar(
+              new ContaCorrente(contas.gerarNumero(), agencia, tipo, titular, saldo, limite));
+              break;
+
+          case 2:
+            console.log("Digite o dia do aniversário da conta poupança: ");
+            aniversario = readlinesync.questionInt("");
+            contas.cadastrar(new ContaPoupanca(contas.gerarNumero(), agencia, tipo, titular, saldo, aniversario));
+            break;
+        }
 
         keyPress()
         break;
       case 2:
         console.log(colors.fg.whitestrong,
             "\n\nListar todas as Contas\n\n", colors.reset);
+
+            contas.listarTodas();
 
         keyPress()
         break;
@@ -149,3 +170,34 @@ function keyPress(): void{
 }
 
 main();
+
+
+//const conta: Conta = new Conta(1, 123, 1, "Adriana", 10000);
+  // conta.visualizar();
+  // conta.sacar(10500);
+  // conta.visualizar();
+  // conta.depositar(5000);
+  // conta.visualizar();
+
+  // //const conta2: Conta = new Conta(2, 123, 1, "Lindisnalva", 50000);
+  // conta2.visualizar();
+  // conta2.sacar(60000);
+  // conta2.visualizar();
+  // conta2.sacar(10000);
+  // conta2.visualizar();
+  // conta2.depositar(100);
+  // conta2.visualizar();
+
+  // const contacorrente: ContaCorrente = new ContaCorrente(3, 123, 1, "Mariana", 15000, 1000);
+  // contacorrente.visualizar();
+  // contacorrente.sacar(2000);
+  // contacorrente.visualizar();
+  // contacorrente.depositar(1000);
+  // contacorrente.visualizar();
+
+  // const contapoupanca: ContaPoupanca = new ContaPoupanca(4, 123, 2, "Victor", 1000, 10);
+  // contapoupanca.visualizar();
+  // contapoupanca.sacar(200);
+  // contapoupanca.visualizar();
+  // contapoupanca.depositar(1000);
+  // contapoupanca.visualizar();
